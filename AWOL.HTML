@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeExchange | Trade Home Items Responsibly</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #2ecc71;
+      --background-color: #f8f9fa;
+      --text-color: #333;
+      --white: #fff;
+      --light-gray: #e9ecef;
+      --dark-gray: #6c757d;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--background-color);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .cta-button {
+      background-color: var(--accent-color);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--box-shadow);
+    }
+
+    .cta-button:hover {
+      background-color: #27ae60;
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--white);
+      color: var(--text-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--box-shadow);
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    .logo span {
+      color: var(--primary-color);
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav ul li a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .nav ul li a:hover {
+      color: var(--accent-color);
+    }
+
+    .nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .cart-icon {
+      cursor: pointer;
+      position: relative;
+      font-size: 1.2rem;
+    }
+
+    .cart-count {
+      background-color: var(--accent-color);
+      color: var(--white);
+      border-radius: 50%;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+      position: absolute;
+      top: -10px;
+      right: -10px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* Pages */
+    .page {
+      padding: 4rem 0;
+      min-height: calc(100vh - 150px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      color: var(--white);
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      color: var(--white);
+    }
+
+    /* About Section */
+    .about {
+      background-color: var(--white);
+      padding: 5rem 0;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Waste Management Section */
+    .waste-management {
+      background-color: var(--light-gray);
+    }
+
+    .dashboard {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 2rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 20px;
+      background-color: #e9ecef;
+      border-radius: 10px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background-color: var(--accent-color);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .facility-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .facility-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .facility-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .facility-info {
+      padding: 1.5rem;
+    }
+
+    .facility-info h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .facility-info p {
+      color: var(--dark-gray);
+      margin-bottom: 1rem;
+    }
+
+    /* Messaging Section */
+    .messaging {
+      background-color: var(--white);
+    }
+
+    .chat-container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+      height: 600px;
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+
+    .conversations {
+      background-color: var(--light-gray);
+      border-right: 1px solid #ddd;
+      overflow-y: auto;
+    }
+
+    .conversation {
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .conversation:hover {
+      background-color: #e2e6ea;
+    }
+
+    .conversation.active {
+      background-color: var(--secondary-color);
+      color: var(--white);
+    }
+
+    .chat-window {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-header {
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+      background-color: var(--light-gray);
+    }
+
+    .messages {
+      flex-grow: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin-bottom: 1rem;
+      max-width: 70%;
+    }
+
+    .message.received {
+      align-self: flex-start;
+    }
+
+    .message.sent {
+      align-self: flex-end;
+      background-color: var(--secondary-color);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      border-radius: 18px 18px 0 18px;
+    }
+
+    .message-input {
+      display: flex;
+      padding: 1rem;
+      border-top: 1px solid #ddd;
+      background-color: var(--light-gray);
+    }
+
+    .message-input input {
+      flex-grow: 1;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      margin-right: 1rem;
+    }
+
+    /* Shop Section */
+    .shop {
+      background-color: var(--light-gray);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-info h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: var(--accent-color);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Sign In Section */
+    .sign-in {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--white);
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--white);
+      padding: 3rem;
+      border-radius: 10px;
+      box-shadow: var(--box-shadow);
+    }
+
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .auth-tab {
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .auth-tab.active {
+      border-bottom: 3px solid var(--accent-color);
+      font-weight: bold;
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .forgot-password {
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 3rem 0 1rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-column ul li a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--white);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: var(--white);
+      font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Cart Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .close {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark-gray);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      list-style: none;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-item-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-details h4 {
+      margin-bottom: 0.25rem;
+    }
+
+    .cart-item-price {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    .cart-item-remove {
+      color: var(--dark-gray);
+      cursor: pointer;
+    }
+
+    .cart-summary {
+      padding: 1.5rem;
+      border-top: 1px solid #ddd;
+      background-color: var(--light-gray);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    .secondary-button {
+      background-color: var(--dark-gray);
+      color: var(--white);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .chat-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      
+      .conversations {
+        height: 300px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .auth-container {
+        padding: 2rem 1.5rem;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">A<span>WOL</span></div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#waste-management">Waste Management</a></li>
+          <li><a href="#messaging">Messaging</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#sign-in">Sign In</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="cart-icon" id="cart-icon">
+          <span>🛒</span>
+          <span class="cart-count">0</span>
+        </div>
+        <div class="user-avatar">
+          👤
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Home Page -->
+    <section id="home" class="page hero">
+      <div class="container hero-content">
+        <h1>Exchange Home Items Responsibly</h1>
+        <p>Find new homes for your unused items and discover what others are giving away. Together we can reduce waste and build a sustainable community.</p>
+        <button class="cta-button">Start Exploring</button>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page about">
+      <div class="container">
+        <h2>About HomeExchange</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>HomeExchange is a platform dedicated to helping people exchange home items they no longer need with others who can use them. Our mission is to reduce household waste and promote sustainable living.</p>
+            <p>By connecting people in your community, we make it easy to give items a second life while saving money and reducing your environmental impact.</p>
+            <p>Our integrated waste management system helps you properly dispose of items that can't be reused, connecting you with local recycling and disposal facilities.</p>
+          </div>
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sustainable home">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waste Management Page -->
+    <section id="waste-management" class="page waste-management">
+      <div class="container">
+        <h2>Waste Management</h2>
+        <div class="dashboard">
+          <h3>Your Sustainability Dashboard</h3>
+          <div class="progress-bar">
+            <div class="progress" style="width: 75%;"></div>
+          </div>
+          <p>You've successfully diverted 75% of your household waste from landfills this month!</p>
+          <p>Keep up the good work! Based on your activity, you're in the top 20% of users in your area.</p>
+        </div>
+        
+        <h3>Nearby Waste Facilities</h3>
+        <div class="facilities-grid">
+          <div class="facility-card">
+            <div class="facility-image">
+              <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Recycling center">
+            </div>
+            <div class="facility-info">
+              <h3>Green Valley Recycling Center</h3>
+              <p>Accepts: Paper, Plastic, Glass, Metal</p>
+              <p>Distance: 1.2 miles</p>
+              <button class="cta-button">View Details</button>
+            </div>
+          </div>
+          
+          <div class="facility-card">
+            <div class="facility-image">
+              <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Electronics recycling">
+            </div>
+            <div class="facility-info">
+              <h3>TechCycle Electronics Recycling</h3>
+              <p>Accepts: Electronics, Batteries, Appliances</p>
+              <p>Distance: 2.5 miles</p>
+              <button class="cta-button">View Details</button>
+            </div>
+          </div>
+          
+          <div class="facility-card">
+            <div class="facility-image">
+              <img src="https://images.unsplash.com/photo-1512132411229-c30391241dd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hazardous waste">
+            </div>
+            <div class="facility-info">
+              <h3>SafeDispose Hazardous Waste</h3>
+              <p>Accepts: Chemicals, Paints, Cleaning Products</p>
+              <p>Distance: 3.1 Km</p>
+              <button class="cta-button">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Messaging Page -->
+    <section id="messaging" class="page messaging">
+      <div class="container">
+        <h2>Messaging</h2>
+        <div class="chat-container">
+          <div class="conversations">
+            <div class="conversation active">
+              <h4>Jane D. (Sofa)</h4>
+              <p>Hi! I'm interested in your sofa...</p>
+            </div>
+            <div class="conversation">
+              <h4>Mike T. (Dining Table)</h4>
+              <p>When can I pick up the table?</p>
+            </div>
+            <div class="conversation">
+              <h4>Sarah M. (Lamp)</h4>
+              <p>Thanks for the lamp!</p>
+            </div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-header">
+              <h3>Jane D.</h3>
+              <p>Sofa - 5000</p>
+            </div>
+            <div class="messages">
+              <div class="message received">
+                <p>Hi! I'm interested in your sofa. Is it still available?</p>
+              </div>
+              <div class="message sent">
+                <p>Yes, it is! It's in great condition.</p>
+              </div>
+              <div class="message received">
+                <p>Great! Could I come see it tomorrow?</p>
+              </div>
+            </div>
+            <div class="message-input">
+              <input type="text" placeholder="Type your message...">
+              <button class="cta-button">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop Page -->
+    <section id="shop" class="page shop">
+      <div class="container">
+        <h2>Shop Available Items</h2>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sofa">
+            </div>
+            <div class="product-info">
+              <h3>Comfy Sofa</h3>
+              <p class="product-price">5000</p>
+              <p>Good condition, minor wear on arms</p>
+              <button class="cta-button add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+          
+          <div class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dining table">
+            </div>
+            <div class="product-info">
+              <h3>Wooden Dining Table</h3>
+              <p class="product-price">8000</p>
+              <p>Seats 6, includes 4 chairs</p>
+              <button class="cta-button add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+          
+          <div class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Lamp">
+            </div>
+            <div class="product-info">
+              <h3>Vintage Floor Lamp</h3>
+              <p class="product-price">2500</p>
+              <p>Works perfectly, great condition</p>
+              <button class="cta-button add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+          
+          <div class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1583845112203-454c8f27a9b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Coffee table">
+            </div>
+            <div class="product-info">
+              <h3>Glass Coffee Table</h3>
+              <p class="product-price">4000</p>
+              <p>Modern design, sturdy metal frame</p>
+              <button class="cta-button add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign In Page -->
+    <section id="sign-in" class="page sign-in">
+      <div class="container">
+        <div class="auth-container">
+          <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="signin">Sign In</div>
+            <div class="auth-tab" data-tab="register">Register</div>
+          </div>
+          
+          <form id="signin-form" class="auth-form active">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <div class="form-actions">
+              <a href="#" class="forgot-password">Forgot password?</a>
+              <button type="submit" class="cta-button">Sign In</button>
+            </div>
+          </form>
+          
+          <form id="register-form" class="auth-form">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm">Confirm Password</label>
+              <input type="password" id="reg-confirm" placeholder="Confirm your password" required>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="cta-button">Register</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>HomeExchange</h3>
+          <p>Making sustainable living easy by connecting communities to exchange home items responsibly.</p>
+          <div class="social-links">
+            <a href="#">📱</a>
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#waste-management">Waste Management</a></li>
+            <li><a href="#shop">Shop</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Help</h3>
+          <ul>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li>123 CARREFOUR SIMBOCK</li>
+            <li>YAOUNDE, EC 12345</li>
+            <li>hello@homeexchange.com</li>
+            <li>(123) 456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 AWOL. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Your Cart</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <ul class="cart-items">
+          <!-- Cart items will be added here dynamically -->
+        </ul>
+      </div>
+      <div class="cart-summary">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span class="total-amount">0.0</span>
+        </div>
+        <div class="modal-actions">
+          <button class="cta-button secondary-button">Continue Shopping</button>
+          <button class="cta-button">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    const cartIcon = document.getElementById('cart-icon');
+    const cartModal = document.getElementById('cart-modal');
+    const closeModal = document.querySelector('.close');
+    const cartItemsContainer = document.querySelector('.cart-items');
+    const totalAmountElement = document.querySelector('.total-amount');
+    
+    const products = [
+      {
+        id: 1,
+        name: 'Comfy Sofa',
+        price: 50,
+        image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+      },
+      {
+        id: 2,
+        name: 'Wooden Dining Table',
+        price: 80,
+        image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+      },
+      {
+        id: 3,
+        name: 'Vintage Floor Lamp',
+        price: 25,
+        image: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+      },
+      {
+        id: 4,
+        name: 'Glass Coffee Table',
+        price: 40,
+        image: 'https://images.unsplash.com/photo-1583845112203-454c8f27a9b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+      }
+    ];
+    
+    document.querySelectorAll('.add-to-cart').forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const product = products[index];
+        const existingItem = cart.find(item => item.id === product.id);
+        
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            ...product,
+            quantity: 1
+          });
+        }
+        
+        updateCartCount();
+        showCartNotification(product.name);
+      });
+    });
+    
+    // Update cart count in header
+    function updateCartCount() {
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      document.querySelector('.cart-count').textContent = totalItems;
+    }
+    
+    // Show notification when item is added to cart
+    function showCartNotification(productName) {
+      const notification = document.createElement('div');
+      notification.style.position = 'fixed';
+      notification.style.bottom = '20px';
+      notification.style.right = '20px';
+      notification.style.backgroundColor = 'var(--accent-color)';
+      notification.style.color = 'white';
+      notification.style.padding = '15px 25px';
+      notification.style.borderRadius = '5px';
+      notification.style 
+    }
